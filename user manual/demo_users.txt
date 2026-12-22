@@ -1,0 +1,199 @@
+==================================================
+A HOPE OF HUMANITY - DEMO USERS FOR TESTING
+==================================================
+
+This file contains demo user credentials for testing all roles
+and beneficiary types in the system.
+
+==================================================
+ADMIN USERS
+==================================================
+Username: admin
+Password: admin123
+Role: Admin
+Description: Full system access, all administrative functions
+
+==================================================
+NGO USERS
+==================================================
+Username: ngo_dhaka
+Password: ngo123
+Role: NGO
+Description: NGO staff managing operations in Dhaka region
+
+Username: ngo_chittagong
+Password: ngo123
+Role: NGO
+Description: NGO staff managing operations in Chittagong region
+
+==================================================
+DONOR USERS
+==================================================
+Username: donor_rahman
+Password: donor123
+Role: Donor
+Description: Individual donor contributing funds and food
+
+Username: donor_corp
+Password: donor123
+Role: Donor
+Description: Corporate donor with campaign sponsorship
+
+==================================================
+VOLUNTEER USERS (Hamim's Part)
+==================================================
+Username: volunteer_kamal
+Password: vol123
+Role: Volunteer
+Description: Field volunteer for food distribution and street children support
+
+Username: volunteer_salma
+Password: vol123
+Role: Volunteer
+Description: Volunteer coordinator for elderly care visits
+
+Username: volunteer_rafi
+Password: vol123
+Role: Volunteer
+Description: Volunteer for orphan sponsorship and education support
+
+==================================================
+GUARDIAN USERS (Anika's Part)
+==================================================
+Username: guardian_farida
+Password: guard123
+Role: Guardian
+Linked Beneficiary: BEN-001 (Elderly - Mrs. Rahima Begum, 78)
+Description: Guardian for elderly beneficiary
+
+Username: guardian_karim
+Password: guard123
+Role: Guardian
+Linked Beneficiary: BEN-002 (Orphan - Master Arif, 10)
+Description: Guardian for orphan beneficiary
+
+Username: guardian_amina
+Password: guard123
+Role: Guardian
+Linked Beneficiary: BEN-003 (Elderly - Mr. Abdul Hamid, 82)
+Description: Guardian for elderly beneficiary
+
+==================================================
+BENEFICIARY USERS (Hamim's Part - Street Children)
+==================================================
+Username: street_rajib
+Password: ben123
+Role: Beneficiary
+Beneficiary Type: Street Child
+Beneficiary ID: BEN-004
+Details: Rajib, 14 years old, located at Sadarghat, Dhaka
+Risk Level: High
+Status: Active
+
+Username: street_moni
+Password: ben123
+Role: Beneficiary
+Beneficiary Type: Street Child
+Beneficiary ID: BEN-005
+Details: Moni, 12 years old, located at Kamalapur Station, Dhaka
+Risk Level: Medium
+Status: Active
+Addiction Record: Yes (Glue sniffing - Under counseling)
+
+Username: street_sagar
+Password: ben123
+Role: Beneficiary
+Beneficiary Type: Street Child
+Beneficiary ID: BEN-006
+Details: Sagar, 16 years old, located at New Market, Dhaka
+Risk Level: High
+Status: Active
+Addiction Record: Yes (Drug abuse - Recovery in progress)
+
+==================================================
+BENEFICIARY USERS (Anika's Part - Elderly)
+==================================================
+Username: elderly_rahima
+Password: ben123
+Role: Beneficiary
+Beneficiary Type: Elderly
+Beneficiary ID: BEN-001
+Details: Rahima Begum, 78 years old
+Health Conditions: Diabetes, Hypertension, Arthritis
+Medications: Metformin 500mg, Amlodipine 5mg, Pain relief
+Care Plan: Daily check-up, Weekly doctor visit, Physiotherapy
+Status: Active
+Guardian: Farida (guardian_farida)
+
+Username: elderly_hamid
+Password: ben123
+Role: Beneficiary
+Beneficiary Type: Elderly
+Beneficiary ID: BEN-003
+Details: Abdul Hamid, 82 years old
+Health Conditions: Heart disease, Dementia (early stage)
+Medications: Aspirin 75mg, Donepezil 5mg
+Care Plan: 24/7 monitoring, Monthly cardiologist, Memory care
+Status: Active
+Guardian: Amina (guardian_amina)
+
+==================================================
+BENEFICIARY USERS (Anika's Part - Orphans)
+==================================================
+Username: orphan_arif
+Password: ben123
+Role: Beneficiary
+Beneficiary Type: Orphan
+Beneficiary ID: BEN-002
+Details: Arif, 10 years old
+Education: Class 4, Dhaka Primary School
+Sponsorship: Active (Sponsor: donor_rahman)
+Financial Aid: Monthly 3000 BDT
+Personal Needs: School supplies, Winter clothes, Sports equipment
+Status: Active
+Guardian: Karim (guardian_karim)
+
+==================================================
+BENEFICIARY USERS (Generic)
+==================================================
+Username: beneficiary_generic
+Password: ben123
+Role: Beneficiary
+Beneficiary Type: Generic
+Beneficiary ID: BEN-007
+Details: Ayesha, 35 years old, Widow with 2 children
+Support Type: Food assistance, Vocational training
+Status: Active
+
+==================================================
+HUNGER PROGRAM STAFF (Hamim's Part)
+==================================================
+Username: hunger_staff
+Password: hunger123
+Role: NGO (with hunger program access)
+Description: Food inventory manager, shortage reporter, distribution coordinator
+
+==================================================
+LOGIN INSTRUCTIONS
+==================================================
+1. Run the application: app.exe
+2. Select "Login" from main menu
+3. Enter username and password from above
+4. Type "exit" at any input prompt to go back
+5. Each role shows different dashboard/menu based on permissions
+
+==================================================
+TESTING CHECKLIST
+==================================================
+[ ] Admin login - Full system access
+[ ] NGO login - Regional management
+[ ] Donor login - Donations, campaigns, sponsorship
+[ ] Volunteer login - Field tasks, beneficiary visits
+[ ] Guardian login (Anika) - Elderly care, Orphan sponsorship, Financial aid
+[ ] Beneficiary login - Elderly (Anika): View care plan, medications, health
+[ ] Beneficiary login - Orphan (Anika): View sponsorship, education, needs
+[ ] Beneficiary login - Street Child (Hamim): View location, risk, addiction recovery
+[ ] Beneficiary login - Generic: View basic support info
+[ ] Hunger staff (Hamim) - Inventory, shortage, distribution, donor matching
+[ ] "exit" back navigation works at all input prompts
+[ ] Clear screen (cls) works between menu transitions
