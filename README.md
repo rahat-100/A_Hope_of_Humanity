@@ -622,4 +622,73 @@ No warnings, no errors, no C++ features, no external dependencies.
 
 ---
 
+## 14. AI Model Setup (Optional)
+
+The project includes `ai/llama.cpp` as a **git submodule** for local LLM inference. The model weights are **not** committed (they are ~469 MB and excluded by `.gitignore`).
+
+### Initialize the submodule
+
+After cloning the repository:
+
+```bash
+git submodule update --init
+```
+
+This downloads the llama.cpp source (~1.7 GB when built) into `ai/llama.cpp/`.
+
+### Download a model
+
+You need a GGUF-format model file. Recommended options:
+
+| Model | Size | Download |
+|-------|------|----------|
+| **Llama 3.2 3B Instruct (Q4_K_M)** | ~2 GB | `huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf` |
+| **Llama 3.2 1B Instruct (Q4_K_M)** | ~800 MB | `huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf` |
+| **Gemma 2 2B Instruct (Q4_K_M)** | ~1.4 GB | `huggingface.co/bartowski/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it-Q4_K_M.gguf` |
+
+Place the downloaded `.gguf` file in:
+
+```
+ai/models/
+```
+
+Create the folder if it doesn't exist:
+
+```bash
+mkdir -p ai/models
+# then copy/move your .gguf file there
+```
+
+### Build llama.cpp (Windows)
+
+```bash
+cd ai/llama.cpp
+mkdir build
+cd build
+cmake .. -DGGML_BACKEND=CPU
+cmake --build . --config Release
+```
+
+The main executable will be at `ai/llama.cpp/build/bin/Release/llama-cli.exe` (or `llama-cli` on Linux).
+
+### Build llama.cpp (Linux)
+
+```bash
+cd ai/llama.cpp
+mkdir build && cd build
+cmake .. -DGGML_BACKEND=CPU
+cmake --build . -j
+```
+
+### Run inference
+
+```bash
+# From project root
+./ai/llama.cpp/build/bin/llama-cli -m ai/models/YOUR_MODEL.gguf -p "Your prompt here"
+```
+
+> **Note:** The AI integration is optional and not required for the core NGO management system. The C application runs completely independently.
+
+---
+
 *Project: A Hope of Humanity — Unified NGO Management System. Standard C11 console application.*
